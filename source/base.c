@@ -274,10 +274,6 @@ void C3D_UpdateContext(void)
 	if (flags & C3DiF_TexEnvBuf)
 	{
 		C3Di_Profile_Enter_Block(C3D_ProfilerSlot_TexEnvBuf);
-		if (flags & C3DiF_DrawUsed) // Seems to be required for fog
-		{
-            GPUCMD_AddWrite(GPUREG_FRAMEBUFFER_FLUSH, 1);
-		}
 		C3D_SendTexEnvBuf(ctx->texEnvBuf, ctx->texEnvBufClr, ctx->fogClr, C3DF_TEXENVBUF_ALL);
 		C3Di_Profile_Exit_Block();
 	}
